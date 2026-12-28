@@ -20,6 +20,7 @@ cli_packages:
   - zoxide
   - fzf
   - starship
+  - bat
 flatpak_apps:
   - com.bitwarden.desktop
   - io.ente.auth

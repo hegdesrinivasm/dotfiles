@@ -12,3 +12,4 @@ font-family = Maple Mono Normal
 cursor-style = bar
 
 shell-integration-features = no-cursor
+custom-shader = shaders/lantern-cursor.glsl

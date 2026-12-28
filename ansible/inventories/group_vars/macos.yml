@@ -21,6 +21,7 @@ brew_formulae:
   # Shell enhancements
   - zoxide
   - fzf
+  - bat
   # Utilities
   - ada-url
   - bitwarden-cli
