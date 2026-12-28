@@ -12,27 +12,36 @@ windowsTerminal:
 
 # Apps installed via winget on Windows (run_once_after_install-apps.ps1.tmpl)
 wingetApps:
+  # CLI tools & runtimes
   - Git.Git
-  - OpenJS.NodeJS.LTS
-  - EclipseAdoptium.Temurin.21.JDK
-  - BrechtSanders.WinLibs.POSIX.UCRT
-  - Mozilla.Firefox
-  - ente-io.auth-desktop
-  - Bitwarden.Bitwarden
-  - Valve.Steam
-  - Microsoft.VisualStudioCode
-  - Notion.Notion
-  - Tailscale.Tailscale
-  - Python.Python.3.12
-  - astral-sh.uv
   - GitHub.cli
-  - Docker.DockerDesktop
-  - Microsoft.PowerToys
-  - SST.opencode
+  - astral-sh.uv
   - Neovim.Neovim
-  - Ollama.Ollama
+  - Helix.Helix
+  - sharkdp.bat
+  - junegunn.fzf
+  - ajeetdsouza.zoxide
+  - Starship.Starship
+  - SST.opencode
+  - OpenJS.NodeJS.LTS
   - GoLang.Go
   - DEVCOM.Lua
+  # Applications
+  - Bitwarden.Bitwarden
+  - ente-io.auth-desktop
+  - Discord.Discord
+  - Microsoft.Edge
+  - Google.GeminiDesktop
+  - Notion.Notion
+  - Obsidian.Obsidian
+  - Ollama.Ollama
+  - Valve.Steam
+  - Tailscale.Tailscale
+  - Appest.TickTick
+  - VideoLAN.VLC
+  - Zen-Team.Zen-Browser
+  - Microsoft.VisualStudioCode
+  - Microsoft.PowerToys
 
 # Zed terminal shell program, per OS. Keyed by .chezmoi.os values.
 zed:
