@@ -1,28 +1,33 @@
 ---
 os_var_file: manjaro
 cli_packages:
-  - nodejs
-  - npm
-  - jdk-openjdk
-  - go
-  - lua
-  - nushell
+  - git
+  - github-cli
   - ghostty
   - neovim
+  - helix
   - fish
-  - git
-  - curl
-  - base-devel
-  - github-cli
-  - ollama
   - tailscale
+  - ollama
   - uv
   - zoxide
   - fzf
   - starship
   - bat
+  - flatpak
+  - nodejs
+  - npm
+  - go
+  - lua
+  - curl
+  - base-devel
 flatpak_apps:
   - com.bitwarden.desktop
   - io.ente.auth
+  - com.discordapp.Discord
+  - com.microsoft.Edge
+  - md.obsidian.Obsidian
+  - org.videolan.VLC
+  - app.zen_browser.zen
 aur_packages:
   - visual-studio-code-bin

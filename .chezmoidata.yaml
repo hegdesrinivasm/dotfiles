@@ -6,45 +6,52 @@ git:
   email: hegdesrinivasm@gmail.com
   editor: code --wait
 
-# Windows Terminal: nushell default profile
+# Windows Terminal: PowerShell default profile (built-in Windows PowerShell GUID)
 windowsTerminal:
-  nuShellGuid: "{2b8e0a91-70a1-4e5f-a2c1-84b2b6e39e5f}"
+  powerShellGuid: "{61c943c1-2ba2-5127-9457-b206047fbbc8}"
 
 # Apps installed via winget on Windows (run_once_after_install-apps.ps1.tmpl)
 wingetApps:
+  # CLI tools & runtimes
   - Git.Git
-  - OpenJS.NodeJS.LTS
-  - EclipseAdoptium.Temurin.21.JDK
-  - BrechtSanders.WinLibs.POSIX.UCRT
-  - Mozilla.Firefox
-  - ente-io.auth-desktop
-  - Bitwarden.Bitwarden
-  - Valve.Steam
-  - Microsoft.VisualStudioCode
-  - Notion.Notion
-  - Tailscale.Tailscale
-  - Python.Python.3.12
-  - astral-sh.uv
   - GitHub.cli
-  - Docker.DockerDesktop
-  - Microsoft.PowerToys
-  - SST.opencode
-  - Nushell.Nushell
+  - astral-sh.uv
   - Neovim.Neovim
-  - Ollama.Ollama
+  - Helix.Helix
+  - sharkdp.bat
+  - junegunn.fzf
+  - ajeetdsouza.zoxide
+  - Starship.Starship
+  - SST.opencode
+  - OpenJS.NodeJS.LTS
   - GoLang.Go
   - DEVCOM.Lua
+  # Applications
+  - Bitwarden.Bitwarden
+  - ente-io.auth-desktop
+  - Discord.Discord
+  - Microsoft.Edge
+  - Google.GeminiDesktop
+  - Notion.Notion
+  - Obsidian.Obsidian
+  - Ollama.Ollama
+  - Valve.Steam
+  - Tailscale.Tailscale
+  - Appest.TickTick
+  - VideoLAN.VLC
+  - Zen-Team.Zen-Browser
+  - Microsoft.VisualStudioCode
+  - Microsoft.PowerToys
 
 # Zed terminal shell program, per OS. Keyed by .chezmoi.os values.
 zed:
   shellProgram:
     darwin: /opt/homebrew/bin/fish
     linux: /usr/bin/fish
-    windows: nu.exe
+    windows: powershell.exe
 
 # Canonical PATH policy, rendered into env.sh.tmpl (bash/zsh/sh) and
-# 00-env.fish.tmpl (fish). nushell/env.nu mirrors this by hand because it
-# deliberately checks the OS at runtime instead of via templating.
+# 00-env.fish.tmpl (fish).
 # Entries are applied in listed order; "when_os" restricts to one platform.
 shellPath:
   entries:

@@ -2,17 +2,15 @@
 os_var_file: macos
 brew_formulae:
   # Core dev tools
-  - python
   - git
   - gh
-  - openjdk
   - uv
   # Shells & prompt
   - fish
-  - nushell
   - starship
   # Editor & LSP
   - neovim
+  - helix
   - lua
   # Runtime & build
   - node
@@ -23,61 +21,44 @@ brew_formulae:
   - fzf
   - bat
   # Utilities
-  - ada-url
-  - bitwarden-cli
-  - colima
   - coreutils
-  - docker
-  - docker-buildx
-  - docker-compose
-  - duti
-  - lima
-  - luajit
-  - luv
-  - merve
-  - nbytes
-  - qrencode
+  - duti  # required by apps role to set Ghostty as default terminal
   - ripgrep
-  - tree-sitter
   - typst
-  - zstd
 brew_casks:
   # Browsers
-  - firefox
   - microsoft-edge
+  - zen
   # Terminal
-  - cmux
   - ghostty
   # Editor
   - visual-studio-code
-  - zed
+  - winc
   # Productivity
   - notion
   - obsidian
-  #- raycast
+  - raycast
   - ticktick
   - raindropio
+  - blip
+  - mac-sai
+  - quiet-md
   # Communication
   - discord
-  #- claude
   # Media
   - affinity
   - vlc
-  # Dev tools
-  #- ollama-app
-  - stats
-  # Cloud & network
-  - google-drive
-  - tailscale-app
   # Auth & security
+  - bitwarden
   - ente-auth
-  - zotero
+  # Google
+  - google-gemini
   # System utilities
-  - caffeine
   - cleanupbuddy
-  - grandperspective
+  - shottr
   - loop
-  - pearcleaner
-  - snapzy
+  - vorssaint
+  # Cloud & network
+  - tailscale-app
   # Gaming
   - steam

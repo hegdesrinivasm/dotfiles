@@ -2,22 +2,26 @@
 os_var_file: fedora
 development_group: "@development-tools"
 cli_packages:
-  - nodejs
-  - java-latest-openjdk
-  - golang
-  - lua
-  - nushell
-  - neovim
-  - fish
   - git
-  - curl
+  - neovim
+  - helix
+  - fish
   - tailscale
   - uv
-  - bzip2
   - zoxide
   - fzf
   - starship
   - bat
+  - flatpak
+  - nodejs
+  - golang
+  - lua
+  - curl
 flatpak_apps:
   - com.bitwarden.desktop
   - io.ente.auth
+  - com.discordapp.Discord
+  - com.microsoft.Edge
+  - md.obsidian.Obsidian
+  - org.videolan.VLC
+  - app.zen_browser.zen
