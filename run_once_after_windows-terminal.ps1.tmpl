@@ -2,8 +2,8 @@
 #!/usr/bin/env powershell
 $ErrorActionPreference = "Stop"
 
-# Nushell profile GUID — defined once in .chezmoidata.yaml
-$guid = '{{ .windowsTerminal.nuShellGuid }}'
+# PowerShell profile GUID — defined once in .chezmoidata.yaml
+$guid = '{{ .windowsTerminal.powerShellGuid }}'
 
 $paths = @(
     "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json",
@@ -21,33 +21,33 @@ if (-not $settingsPath) {
             defaults = [pscustomobject]@{}
             list = @([pscustomobject]@{
                 guid = $guid
-                name = 'Nu Shell'
-                commandline = 'nu.exe'
+                name = 'PowerShell'
+                commandline = 'powershell.exe'
                 hidden = $false
             })
         }
     }
     $settings | ConvertTo-Json -Depth 20 | Set-Content -Path $settingsPath -Encoding UTF8
-    Write-Output 'Created Windows Terminal settings.json with nushell as the default profile.'
+    Write-Output 'Created Windows Terminal settings.json with PowerShell as the default profile.'
 } else {
     $raw = Get-Content -Path $settingsPath -Raw
     $clean = $raw -replace '(?m)^\s*//.*$', ''
     $settings = $clean | ConvertFrom-Json
-    $nu = $settings.profiles.list | Where-Object {
-        ($_.commandline -match 'nu\.exe') -or ($_.name -match '^[Nn]u(?: ?[Ss]hell)?$')
+    $ps = $settings.profiles.list | Where-Object {
+        ($_.commandline -match 'powershell(\.exe)?') -or ($_.name -match '^[Pp]ower[Ss]hell')
     } | Select-Object -First 1
-    if ($nu) {
-        $settings.defaultProfile = $nu.guid
+    if ($ps) {
+        $settings.defaultProfile = $ps.guid
     } else {
         $settings.profiles.list += [pscustomobject]@{
             guid = $guid
-            name = 'Nu Shell'
-            commandline = 'nu.exe'
+            name = 'PowerShell'
+            commandline = 'powershell.exe'
             hidden = $false
         }
         $settings.defaultProfile = $guid
     }
     $settings | ConvertTo-Json -Depth 20 | Set-Content -Path $settingsPath -Encoding UTF8
-    Write-Output 'nushell set as the default Windows Terminal profile.'
+    Write-Output 'PowerShell set as the default Windows Terminal profile.'
 }
 {{ end -}}

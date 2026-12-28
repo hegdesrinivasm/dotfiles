@@ -45,17 +45,3 @@
     name: "{{ brew_formulae }}"
     state: present
   when: os_var_file == 'macos'
-
-- name: Check nushell in PATH (macOS)
-  ansible.builtin.stat:
-    path: /opt/homebrew/bin/nushell
-  register: nushell_bin
-  when: os_var_file == 'macos'
-
-- name: Link nushell (macOS)
-  community.general.homebrew:
-    name: nushell
-    state: linked
-  when:
-    - os_var_file == 'macos'
-    - not nushell_bin.stat.exists

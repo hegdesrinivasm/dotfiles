@@ -51,9 +51,8 @@ at all and pure chezmoi does everything.
             ├─ papirus-icons  Linux-only: Papirus icon theme, set as KDE default
             ├─ dotfiles       install chezmoi, then `chezmoi init --apply`  ← chezmoi runs here
             │     ├─ run_once_before_install-opencode.sh.tmpl   install opencode → ~/.opencode/bin
-            │     ├─ apply source state                          shell rc's, dot_config/*,
-            │     │                                              Library/ symlinks (macOS only)
-            │     └─ run_once_after_starship.sh.tmpl            starship init.nu for nushell
+            │     └─ apply source state                          shell rc's, dot_config/*,
+            │                                                    Library/ symlinks (macOS only)
             └─ shell          add fish to /etc/shells, set fish as the login shell
 
 ### Windows pipeline (pure chezmoi)
@@ -61,9 +60,9 @@ at all and pure chezmoi does everything.
     bootstrap.ps1
       ├─ 1. install chezmoi via winget if missing
       └─ 2. chezmoi init --apply  ← everything happens inside chezmoi
-            ├─ apply source state                         nushell, opencode, gitconfig, dot_config/*
+            ├─ apply source state                         gitconfig, dot_config/*
             ├─ run_once_after_install-apps.ps1.tmpl       winget apps (list in .chezmoidata.yaml) + pyenv-win
-            └─ run_once_after_windows-terminal.ps1.tmpl   nushell as default Windows Terminal profile
+            └─ run_once_after_windows-terminal.ps1.tmpl   PowerShell as default Windows Terminal profile
 
 On both platforms the `run_once_*` scripts execute at most once per
 machine; everything else (Ansible roles, template application) is
@@ -102,22 +101,20 @@ Safe to re-run anytime; installs anything missing since the last run.
     .chezmoiignore                             files excluded from the chezmoi source state
     .chezmoiscripts/                           chezmoi lifecycle scripts (Unix)
       run_once_before_install-opencode.sh.tmpl  install opencode (Windows uses winget instead)
-      run_once_after_starship.sh.tmpl           generate starship init.nu for nushell
     bootstrap.ps1                              one-command bootstrap (Windows)
     run_once_after_install-apps.ps1.tmpl       winget apps + pyenv-win (Windows)
-    run_once_after_windows-terminal.ps1.tmpl   nushell as default Windows Terminal profile
+    run_once_after_windows-terminal.ps1.tmpl   PowerShell as default Windows Terminal profile
     dot_zshrc.tmpl dot_bashrc.tmpl dot_profile.tmpl
     dot_gitconfig.tmpl dot_gitignore_global
     dot_config/                                app configs
       fish/        conf.d env bootstrap (PATH from .chezmoidata.yaml)
       shell/       shared env.sh sourced by bash/zsh/profile
-      nushell/     config.nu, env.nu
       ghostty/     config, Spiderman themes, lantern cursor shader (Y_UP by OS; symlinked on macOS via Library/)
       nvim/        init.lua + Spiderman colorscheme
       starship.toml (+ spiderman/gruvbox theme variants)
       zed/         private settings (OS-conditional terminal shell)
       opencode/    opencode.jsonc, AGENTS.md, tui.json
-    Library/                                  macOS-only symlinks (nushell, ghostty)
+    Library/                                  macOS-only symlinks (ghostty)
     ansible/                                  Unix system provisioning
       bootstrap.sh                            one-command installer + converge
       ansible.cfg requirements.yml            ansible config + community.general dep

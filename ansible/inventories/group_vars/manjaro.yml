@@ -6,7 +6,6 @@ cli_packages:
   - jdk-openjdk
   - go
   - lua
-  - nushell
   - ghostty
   - neovim
   - fish

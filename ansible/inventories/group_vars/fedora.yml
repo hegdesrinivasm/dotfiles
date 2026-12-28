@@ -6,7 +6,6 @@ cli_packages:
   - java-latest-openjdk
   - golang
   - lua
-  - nushell
   - neovim
   - fish
   - git

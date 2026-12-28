@@ -9,7 +9,6 @@ brew_formulae:
   - uv
   # Shells & prompt
   - fish
-  - nushell
   - starship
   # Editor & LSP
   - neovim

@@ -6,9 +6,9 @@ git:
   email: hegdesrinivasm@gmail.com
   editor: code --wait
 
-# Windows Terminal: nushell default profile
+# Windows Terminal: PowerShell default profile (built-in Windows PowerShell GUID)
 windowsTerminal:
-  nuShellGuid: "{2b8e0a91-70a1-4e5f-a2c1-84b2b6e39e5f}"
+  powerShellGuid: "{61c943c1-2ba2-5127-9457-b206047fbbc8}"
 
 # Apps installed via winget on Windows (run_once_after_install-apps.ps1.tmpl)
 wingetApps:
@@ -29,7 +29,6 @@ wingetApps:
   - Docker.DockerDesktop
   - Microsoft.PowerToys
   - SST.opencode
-  - Nushell.Nushell
   - Neovim.Neovim
   - Ollama.Ollama
   - GoLang.Go
@@ -40,11 +39,10 @@ zed:
   shellProgram:
     darwin: /opt/homebrew/bin/fish
     linux: /usr/bin/fish
-    windows: nu.exe
+    windows: powershell.exe
 
 # Canonical PATH policy, rendered into env.sh.tmpl (bash/zsh/sh) and
-# 00-env.fish.tmpl (fish). nushell/env.nu mirrors this by hand because it
-# deliberately checks the OS at runtime instead of via templating.
+# 00-env.fish.tmpl (fish).
 # Entries are applied in listed order; "when_os" restricts to one platform.
 shellPath:
   entries:
