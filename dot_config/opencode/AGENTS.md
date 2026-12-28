@@ -14,7 +14,7 @@ Before you make any edits: Make sure you are not on the default branch to avoid 
 When working on a new feature:
 
 1. Fetch from the remote and check that local `main` is in sync with `origin/main`.
-2. Create a new branch with a descriptive feature name and switch to it.
+2. Create a new branch with a short feature name and switch to it.
 3. Do the feature work on that branch.
 
 ### Commit Messages

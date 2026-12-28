@@ -112,7 +112,7 @@ Safe to re-run anytime; installs anything missing since the last run.
       fish/        conf.d env bootstrap (PATH from .chezmoidata.yaml)
       shell/       shared env.sh sourced by bash/zsh/profile
       nushell/     config.nu, env.nu
-      ghostty/     config + Spiderman themes (symlinked on macOS via Library/)
+      ghostty/     config, Spiderman themes, lantern cursor shader (Y_UP by OS; symlinked on macOS via Library/)
       nvim/        init.lua + Spiderman colorscheme
       starship.toml (+ spiderman/gruvbox theme variants)
       zed/         private settings (OS-conditional terminal shell)
