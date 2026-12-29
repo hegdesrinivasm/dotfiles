@@ -61,7 +61,8 @@ main() {
         git clone --quiet --branch "${BRANCH}" --single-branch "${REPO_URL}" "${CHECKOUT_DIR}"
     fi
 
-    ansible-galaxy collection install -r "${CHECKOUT_DIR}/ansible/requirements.yml"
+    ansible-galaxy collection install -r "${CHECKOUT_DIR}/ansible/requirements.yml" --offline \
+        || ansible-galaxy collection install -r "${CHECKOUT_DIR}/ansible/requirements.yml"
 
     # Cache sudo credentials so the playbook's become tasks run non-interactively.
     if ! sudo -n true 2>/dev/null; then
