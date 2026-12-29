@@ -14,9 +14,10 @@
   when: os_var_file == 'fedora'
 
 - name: Install chezmoi (macOS)
-  community.general.homebrew:
-    name: chezmoi
-    state: present
+  ansible.builtin.command:
+    cmd: "{{ brew_bin }} install --formula chezmoi"
+  register: chezmoi_install
+  changed_when: "'Pouring' in chezmoi_install.stdout or 'Installing' in chezmoi_install.stdout"
   when: os_var_file == 'macos'
 
 - name: Get Homebrew prefix (macOS)
