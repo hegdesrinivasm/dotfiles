@@ -41,7 +41,8 @@
   when: os_var_file == 'fedora'
 
 - name: Install CLI packages (macOS)
-  community.general.homebrew:
-    name: "{{ brew_formulae }}"
-    state: present
+  ansible.builtin.command:
+    cmd: "{{ brew_bin }} install --formula {{ brew_formulae | join(' ') }}"
+  register: brew_formulae_install
+  changed_when: "'Pouring' in brew_formulae_install.stdout or 'Installing' in brew_formulae_install.stdout"
   when: os_var_file == 'macos'
